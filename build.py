@@ -20,12 +20,14 @@ assert N['app']=='n8n' and int(N[A1])>=2*int(N[A2]) and most<1.6 and len({r['run
 RUNS=S[0]['runs']; even=sum(int(r[A1])<=1.15*int(r[A2]) for r in O)
 T='\n'.join(row(r) for r in sorted(R,key=lambda r:(int(r[K]),r['app'].lower())))
 # n8n with little memory, and n8n over the years
-SM=list(csv.DictReader(open('n8n-small-server.csv',newline=''))); H={r['node_heap_mb']:r for r in SM if r['limit_mb']=='512'}
-VL=list(csv.DictReader(open('n8n-versions.csv',newline=''))); VV={r['version']:r for r in VL}; F,T=VL[0],VL[-1]
+SM=list(csv.DictReader(open('n8n-small-server.csv',newline=''))); L2='2.50.19'; H={r['node_heap_mb']:r for r in SM if r['limit_mb']=='512' and r['version']==L2}
+VL=list(csv.DictReader(open('n8n-versions.csv',newline=''))); VV={r['version']:r for r in VL}; F,T=VL[0],VL[-1]; assert T['version']=='3.7.5'
 fine=lambda r:r['runs']==r['runs_without_a_restart']
-LR='\n'.join(f"| {'no limit (16 GB machine)' if r['limit_mb']=='none' else r['limit_mb']+' MB'} | {r['runs']} | {r['most_mb']} | {r['last_minute_mb'] if fine(r) else '-'} | {'runs' if fine(r) else 'crashed '+r['restarts_in_3_min']+' times in 3 minutes'} |" for r in SM if r['node_heap_mb']=='none')
-assert all(fine(r)==(r['limit_mb'] not in ('512','384')) for r in SM if r['node_heap_mb']=='none') and fine(H['320']) and all(r['runs_without_a_restart']=='0' for r in (H['384'],H['448'],H['none']))
-assert all(120<=int(VV[v]['at_rest_mb'])<=145 for v in ('1.0.0','1.20.0','1.40.0','1.60.0','1.80.0')) and all(r['runs']=='3' and r['restarts']=='0' for r in VL) and T['version']=='2.50.19'
+SB={(r['version'],r['limit_mb']):r for r in SM if r['node_heap_mb']=='none'}
+cell=lambda r:f"{r['most_mb']} | {r['last_minute_mb'] if fine(r) else '-'} | {'runs' if fine(r) else 'crashed '+r['restarts_in_3_min']+' times'}" if r else 'not tried | | '
+LR='\n'.join(f"| {'no limit (16 GB machine)' if m=='none' else m+' MB'} | {cell(SB.get((T['version'],m)))} | {cell(SB.get((L2,m)))} |" for m in ('none','4096','2048','1024','768','640','512','384'))
+assert all(int(r['runs'])>=3 and fine(r)==(m not in ('512','384')) for (v,m),r in SB.items()) and fine(H['320']) and all(r['runs_without_a_restart']=='0' for r in (H['384'],H['448'],H['none']))
+assert all(120<=int(VV[v]['at_rest_mb'])<=145 for v in ('1.0.0','1.20.0','1.40.0','1.60.0','1.80.0')) and all(r['runs']=='3' and r['restarts']=='0' for r in VL)
 open('README.md','w').write(f'''# How much memory do self-hosted apps use?
 
 We installed 188 self-hosted apps, one at a time, and wrote down the most memory each one used. This is the whole table.
@@ -56,7 +58,7 @@ We measured {len(S)} of the apps again, {RUNS} times each, on a clean machine of
 | --- | ---: | ---: | ---: |
 {SR}
 
-One app stands out: **n8n** takes about {int(N[A1]):,} MB for its first half minute, then drops to about {int(N[A2]):,} MB. Its page opens long before that, so you don't see it. That was on a machine with 16 GB; [with less memory it takes less](#how-little-memory-can-n8n-run-with).
+One app stands out: **n8n** takes about {int(N[A1]):,} MB for its first half minute, then drops to about {int(N[A2]):,} MB. Its page opens long before that, so you don't see it. This was version {L2}; the newest one, {T['version']}, does the same. That was on a machine with 16 GB; [with less memory it takes less](#how-little-memory-can-n8n-run-with).
 
 ![Line chart of n8n's memory after its start: about 890 MB until second 31, then about 400 MB. Its page opens after 4.4 seconds.](n8n-memory-first-minute.png)
 
@@ -68,25 +70,23 @@ The test is [start-and-rest.sh](start-and-rest.sh), the numbers are in [start-an
 
 ## How little memory can n8n run with?
 
-We started n8n {T['version']} (the newest of the version 2 line) with less and less memory (a hard limit, no swap) and watched each start for three minutes. No workflows, nobody using it.
+We started n8n {T['version']}, the newest version, and {L2}, the newest of the older version 2 line, with less and less memory (a hard limit, no swap). We watched each start for three minutes. No workflows, nobody using it.
 
-| Memory it may use | Tries | Most it took, MB | Last minute, MB | Result |
-| --- | ---: | ---: | ---: | --- |
+| Memory it may use | {T['version']}: most, MB | last minute, MB | result | {L2}: most, MB | last minute, MB | result |
+| --- | ---: | ---: | --- | ---: | ---: | --- |
 {LR}
 
-With 512 MB the page opens and n8n crashes about 16 seconds after its start, again and again. Node.js keeps about half of the memory it may use for the program's own data, and 256 MB is too little for this version. `NODE_OPTIONS=--max-old-space-size=320` made it run in all {H['320']['runs']} tries, but with {H['320']['most_mb_lowest_run']} to {H['320']['most_mb_highest_run']} of its 512 MB in use before any work. With 384 or 448 the whole container goes over 512 MB and Linux kills it.
+With 512 MB the page opens and n8n crashes about 16 seconds after its start, again and again. Node.js keeps about half of the memory it may use for the program's own data, and 256 MB is too little for these versions. With {L2} we also tried `NODE_OPTIONS=--max-old-space-size=320`. It ran in all {H['320']['runs']} tries, but with {H['320']['most_mb_lowest_run']} to {H['320']['most_mb_highest_run']} of its 512 MB in use before any work. With 384 or 448 the whole container goes over 512 MB and Linux kills it.
 
 The test is [n8n-small-server.sh](n8n-small-server.sh), the numbers are in [n8n-small-server.csv](n8n-small-server.csv), and [every raw result is public](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-small-server.yml).
 
 ## n8n from 2020 to today
 
-**Correction, 24 December 2026:** 2.50.19 is the newest release of n8n's version 2 line, not the newest n8n. Version 3 is missing here. We are testing it now, and this section will change.
+![Line chart: at rest n8n stayed near 140 MB until early 2025 and takes {T['at_rest_mb']} MB in December 2026. At its start it went from {F['first_start_mb']} to {T['first_start_mb']} MB.](n8n-memory-2020-to-2026.png)
 
-![Line chart: at rest n8n stayed near 140 MB until early 2025 and takes about {T['at_rest_mb']} MB in December 2026. At its start it went from {F['first_start_mb']} to {T['first_start_mb']} MB.](n8n-memory-2020-to-2026.png)
+Guides often say that a quiet n8n needs about 100 MB. That was nearly true until early 2025. Version 1.120 (November 2025) took {VV['1.120.0']['at_rest_mb']} MB at rest, 2.0 (December 2025) {VV['2.0.0']['at_rest_mb']} MB, and {T['version']}, the newest, takes {T['at_rest_mb']} MB. Part of it is the task runner, a second program that n8n starts by default since version 2.0. It took up to 129 MB.
 
-Guides often say that a quiet n8n needs about 100 MB. That was nearly true until early 2025. Version 1.120 (November 2025) took {VV['1.120.0']['at_rest_mb']} MB at rest, 2.0 (December 2025) {VV['2.0.0']['at_rest_mb']} MB, and {T['version']} takes {T['at_rest_mb']} MB. Part of it is the task runner, a second program that n8n starts by default since version 2.0. It took up to 129 MB.
-
-{len(VL)} versions, 3 runs each, the middle one: [n8n-versions.csv](n8n-versions.csv). [Every raw result](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-versions.yml).
+{len(VL)} versions, 3 runs each, the middle one: [n8n-versions.csv](n8n-versions.csv). The chart leaves out {L2}, which came out after version 3. [Every raw result](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-versions.yml).
 
 ## Measure your own
 

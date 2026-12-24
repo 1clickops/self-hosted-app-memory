@@ -41,7 +41,7 @@ We measured 14 of the apps again, 3 times each, on a clean machine of its own wi
 | vaultwarden | 26 | 26 | 26 |
 | mealie | 278 | 281 | 257 |
 
-One app stands out: **n8n** takes about 891 MB for its first half minute, then drops to about 400 MB. Its page opens long before that, so you don't see it. That was on a machine with 16 GB; [with less memory it takes less](#how-little-memory-can-n8n-run-with).
+One app stands out: **n8n** takes about 891 MB for its first half minute, then drops to about 400 MB. Its page opens long before that, so you don't see it. This was version 2.50.19; the newest one, 3.7.5, does the same. That was on a machine with 16 GB; [with less memory it takes less](#how-little-memory-can-n8n-run-with).
 
 ![Line chart of n8n's memory after its start: about 890 MB until second 31, then about 400 MB. Its page opens after 4.4 seconds.](n8n-memory-first-minute.png)
 
@@ -53,32 +53,30 @@ The test is [start-and-rest.sh](start-and-rest.sh), the numbers are in [start-an
 
 ## How little memory can n8n run with?
 
-We started n8n 2.50.19 (the newest of the version 2 line) with less and less memory (a hard limit, no swap) and watched each start for three minutes. No workflows, nobody using it.
+We started n8n 3.7.5, the newest version, and 2.50.19, the newest of the older version 2 line, with less and less memory (a hard limit, no swap). We watched each start for three minutes. No workflows, nobody using it.
 
-| Memory it may use | Tries | Most it took, MB | Last minute, MB | Result |
-| --- | ---: | ---: | ---: | --- |
-| no limit (16 GB machine) | 6 | 904 | 402 | runs |
-| 4096 MB | 3 | 858 | 399 | runs |
-| 2048 MB | 3 | 750 | 387 | runs |
-| 1024 MB | 3 | 606 | 369 | runs |
-| 768 MB | 3 | 579 | 376 | runs |
-| 640 MB | 3 | 513 | 369 | runs |
-| 512 MB | 6 | 436 | - | crashed 10 times in 3 minutes |
-| 384 MB | 3 | 383 | - | crashed 11 times in 3 minutes |
+| Memory it may use | 3.7.5: most, MB | last minute, MB | result | 2.50.19: most, MB | last minute, MB | result |
+| --- | ---: | ---: | --- | ---: | ---: | --- |
+| no limit (16 GB machine) | 823 | 415 | runs | 904 | 402 | runs |
+| 4096 MB | not tried | |  | 858 | 399 | runs |
+| 2048 MB | 798 | 405 | runs | 750 | 387 | runs |
+| 1024 MB | 646 | 395 | runs | 606 | 369 | runs |
+| 768 MB | 563 | 395 | runs | 579 | 376 | runs |
+| 640 MB | 529 | 390 | runs | 513 | 369 | runs |
+| 512 MB | 430 | - | crashed 10 times | 436 | - | crashed 10 times |
+| 384 MB | not tried | |  | 383 | - | crashed 11 times |
 
-With 512 MB the page opens and n8n crashes about 16 seconds after its start, again and again. Node.js keeps about half of the memory it may use for the program's own data, and 256 MB is too little for this version. `NODE_OPTIONS=--max-old-space-size=320` made it run in all 6 tries, but with 487 to 511 of its 512 MB in use before any work. With 384 or 448 the whole container goes over 512 MB and Linux kills it.
+With 512 MB the page opens and n8n crashes about 16 seconds after its start, again and again. Node.js keeps about half of the memory it may use for the program's own data, and 256 MB is too little for these versions. With 2.50.19 we also tried `NODE_OPTIONS=--max-old-space-size=320`. It ran in all 6 tries, but with 487 to 511 of its 512 MB in use before any work. With 384 or 448 the whole container goes over 512 MB and Linux kills it.
 
 The test is [n8n-small-server.sh](n8n-small-server.sh), the numbers are in [n8n-small-server.csv](n8n-small-server.csv), and [every raw result is public](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-small-server.yml).
 
 ## n8n from 2020 to today
 
-**Correction, 24 December 2026:** 2.50.19 is the newest release of n8n's version 2 line, not the newest n8n. Version 3 is missing here. We are testing it now, and this section will change.
+![Line chart: at rest n8n stayed near 140 MB until early 2025 and takes 425 MB in December 2026. At its start it went from 158 to 884 MB.](n8n-memory-2020-to-2026.png)
 
-![Line chart: at rest n8n stayed near 140 MB until early 2025 and takes about 404 MB in December 2026. At its start it went from 158 to 930 MB.](n8n-memory-2020-to-2026.png)
+Guides often say that a quiet n8n needs about 100 MB. That was nearly true until early 2025. Version 1.120 (November 2025) took 192 MB at rest, 2.0 (December 2025) 266 MB, and 3.7.5, the newest, takes 425 MB. Part of it is the task runner, a second program that n8n starts by default since version 2.0. It took up to 129 MB.
 
-Guides often say that a quiet n8n needs about 100 MB. That was nearly true until early 2025. Version 1.120 (November 2025) took 192 MB at rest, 2.0 (December 2025) 266 MB, and 2.50.19 takes 404 MB. Part of it is the task runner, a second program that n8n starts by default since version 2.0. It took up to 129 MB.
-
-16 versions, 3 runs each, the middle one: [n8n-versions.csv](n8n-versions.csv). [Every raw result](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-versions.yml).
+20 versions, 3 runs each, the middle one: [n8n-versions.csv](n8n-versions.csv). The chart leaves out 2.50.19, which came out after version 3. [Every raw result](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-versions.yml).
 
 ## Measure your own
 
@@ -106,4 +104,4 @@ Smallest first, in MB. A star (*) means we have not measured the database with t
 
 | App | What it does | App, MB | Separate database |
 | --- | --- | ---: | --- |
-{'version': '2.50.19', 'published': '2026-12-23', 'runs': '3', 'page_opens_s': '5.3', 'first_start_mb': '930', 'at_rest_mb': '404', 'restarts': '0'}
+{'version': '3.7.5', 'published': '2026-12-23', 'runs': '3', 'page_opens_s': '5.7', 'first_start_mb': '884', 'at_rest_mb': '425', 'restarts': '0'}
