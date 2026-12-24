@@ -12,6 +12,12 @@ def row(r):
     db=r['its own databases']; inc='included' in db
     d='none' if not db else ('MySQL, already counted' if inc else f"{db}, {r[D]} MB"+('' if r['databases measured with this app']=='yes' else ' *'))
     return f"| {r['app']} | {r['what it does']} | {int(r[K]):,} | {d} |"
+S=list(csv.DictReader(open('start-and-rest.csv',newline=''))); A1,A2,A3=(list(S[0])[i] for i in (2,3,4))
+S.sort(key=lambda r:-int(r[A1])/int(r[A2]))
+SR='\n'.join(f"| {r['app']} | {int(r[A1]):,} | {int(r[A2]):,} | {int(r[A3]):,} |" for r in S)
+N=S[0]; O=S[1:]; most=max(int(r[A1])/int(r[A2]) for r in O)
+assert N['app']=='n8n' and int(N[A1])>=2*int(N[A2]) and most<1.6 and len({r['runs'] for r in S})==1, 'the words below no longer fit the numbers'
+RUNS=S[0]['runs']; even=sum(int(r[A1])<=1.15*int(r[A2]) for r in O)
 T='\n'.join(row(r) for r in sorted(R,key=lambda r:(int(r[K]),r['app'].lower())))
 open('README.md','w').write(f'''# How much memory do self-hosted apps use?
 
@@ -27,13 +33,31 @@ We installed 188 self-hosted apps, one at a time, and wrote down the most memory
 
 ## What the numbers mean
 
-- **It is a quiet app.** Nobody was using it and it had no data. Your number grows with your visitors and your files.
+- **It is a quiet app.** Nobody was using it and it had almost no data. Your number grows with your visitors and your files.
 - **It is the start, not a normal day.** We read `docker stats` every few seconds, from the start until the first real page opened, and a few seconds more. A very short peak between two looks can be missed.
 - **The app's own containers.** All parts of an app are counted together. A separate database is in its own column.
 - **The test servers** had 4 or 6 processor cores and 11 to 19 GB of memory. An app that takes more when it finds more can use less on a small server.
 - Measured in December 2026. A newer version of an app can be different.
 
 So treat it as the least you need, and leave room. We add 50 % when we work out a server size.
+
+## Does an app need less once it has started?
+
+We measured {len(S)} of the apps again, {RUNS} times each, on a clean machine of its own with nobody using it: the first start, then minutes 5 to 7 at rest, then a restart. The figures are the middle one of the {RUNS} runs.
+
+| App | First start, MB | At rest, MB | Restart, MB |
+| --- | ---: | ---: | ---: |
+{SR}
+
+One app stands out: **n8n** takes about {int(N[A1]):,} MB for its first half minute, then drops to about {int(N[A2]):,} MB. Its page opens long before that, so you don't see it. On a server with 1 GB, that half minute is what decides.
+
+![Line chart of n8n's memory after its start: about 890 MB until second 31, then about 400 MB. Its page opens after 4.4 seconds.](n8n-memory-first-minute.png)
+
+(The chart is one of the {RUNS} starts, as numbers in [n8n-first-start.csv](n8n-first-start.csv).)
+
+Of the other {len(O)}, {even} hardly change (15 % or less), and none takes more than {round((most-1)*100)} % extra to start.
+
+The test is [start-and-rest.sh](start-and-rest.sh), the numbers are in [start-and-rest.csv](start-and-rest.csv). It ran on GitHub's own machines, so [every raw result is public](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/start-and-rest.yml). These numbers can differ from the big table below, because the machines are different.
 
 ## Measure your own
 
@@ -47,7 +71,7 @@ It prints each new peak, and the highest one at the end.
 
 ## Did you get another number?
 
-Please open an issue with the app, its version and what you measured. Real use with real data is the part we can't test here, so those numbers help most.
+[Send it to us](https://github.com/1clickops/self-hosted-app-memory/issues/new?template=numbers.yml), with the app's version and how you measured. Real use with real data is the part we can't test here, so those numbers help most.
 
 You can use this table in an article or a project. Please link to where you got it.
 

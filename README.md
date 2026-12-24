@@ -12,13 +12,44 @@ We installed 188 self-hosted apps, one at a time, and wrote down the most memory
 
 ## What the numbers mean
 
-- **It is a quiet app.** Nobody was using it and it had no data. Your number grows with your visitors and your files.
+- **It is a quiet app.** Nobody was using it and it had almost no data. Your number grows with your visitors and your files.
 - **It is the start, not a normal day.** We read `docker stats` every few seconds, from the start until the first real page opened, and a few seconds more. A very short peak between two looks can be missed.
 - **The app's own containers.** All parts of an app are counted together. A separate database is in its own column.
 - **The test servers** had 4 or 6 processor cores and 11 to 19 GB of memory. An app that takes more when it finds more can use less on a small server.
 - Measured in December 2026. A newer version of an app can be different.
 
 So treat it as the least you need, and leave room. We add 50 % when we work out a server size.
+
+## Does an app need less once it has started?
+
+We measured 14 of the apps again, 3 times each, on a clean machine of its own with nobody using it: the first start, then minutes 5 to 7 at rest, then a restart. The figures are the middle one of the 3 runs.
+
+| App | First start, MB | At rest, MB | Restart, MB |
+| --- | ---: | ---: | ---: |
+| n8n | 891 | 400 | 727 |
+| ghost | 225 | 158 | 154 |
+| trilium | 69 | 49 | 68 |
+| nocodb | 769 | 567 | 738 |
+| memos | 18 | 14 | 17 |
+| gitea | 78 | 61 | 75 |
+| uptime-kuma | 134 | 107 | 127 |
+| grafana | 255 | 225 | 240 |
+| freshrss | 23 | 22 | 22 |
+| metabase | 1,976 | 1,934 | 1,957 |
+| stirling-pdf | 799 | 798 | 787 |
+| changedetection | 107 | 107 | 66 |
+| vaultwarden | 26 | 26 | 26 |
+| mealie | 278 | 281 | 257 |
+
+One app stands out: **n8n** takes about 891 MB for its first half minute, then drops to about 400 MB. Its page opens long before that, so you don't see it. On a server with 1 GB, that half minute is what decides.
+
+![Line chart of n8n's memory after its start: about 890 MB until second 31, then about 400 MB. Its page opens after 4.4 seconds.](n8n-memory-first-minute.png)
+
+(The chart is one of the 3 starts, as numbers in [n8n-first-start.csv](n8n-first-start.csv).)
+
+Of the other 13, 7 hardly change (15 % or less), and none takes more than 42 % extra to start.
+
+The test is [start-and-rest.sh](start-and-rest.sh), the numbers are in [start-and-rest.csv](start-and-rest.csv). It ran on GitHub's own machines, so [every raw result is public](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/start-and-rest.yml). These numbers can differ from the big table below, because the machines are different.
 
 ## Measure your own
 
@@ -32,7 +63,7 @@ It prints each new peak, and the highest one at the end.
 
 ## Did you get another number?
 
-Please open an issue with the app, its version and what you measured. Real use with real data is the part we can't test here, so those numbers help most.
+[Send it to us](https://github.com/1clickops/self-hosted-app-memory/issues/new?template=numbers.yml), with the app's version and how you measured. Real use with real data is the part we can't test here, so those numbers help most.
 
 You can use this table in an article or a project. Please link to where you got it.
 

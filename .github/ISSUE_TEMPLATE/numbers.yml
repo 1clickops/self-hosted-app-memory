@@ -1,0 +1,24 @@
+name: Send your own numbers
+description: You measured an app, or your server shows something else than our table.
+title: "Numbers: "
+body:
+  - type: input
+    id: app
+    attributes: { label: App and version, placeholder: "n8n 2.50.19" }
+    validations: { required: true }
+  - type: input
+    id: memory
+    attributes: { label: How much memory, in MB, placeholder: "720" }
+    validations: { required: true }
+  - type: dropdown
+    id: when
+    attributes:
+      label: When did you look?
+      options: [While it was starting, "At rest, nobody using it", While people were using it]
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: How did you measure, and on what server?
+      description: For example "docker stats", or our peak-memory.sh. The server's memory and processor cores help too, and how many people or how much data.
+    validations: { required: true }

@@ -1,0 +1,15 @@
+app,image,first start (MB),at rest (MB),restart (MB),runs
+changedetection,ghcr.io/dgtlmoon/changedetection.io:0.71.5,107,107,66,3
+freshrss,freshrss/freshrss:1.31.0,23,22,22,3
+ghost,ghost:6.85.0-alpine,225,158,154,3
+gitea,gitea/gitea:28.5.0,78,61,75,3
+grafana,grafana/grafana:13.4.1,255,225,240,3
+mealie,ghcr.io/mealie-recipes/mealie:v3.33.0,278,281,257,3
+memos,ghcr.io/usememos/memos:26.11.3,18,14,17,3
+metabase,metabase/metabase:v0.66.3.1,1976,1934,1957,3
+n8n,n8nio/n8n:2.50.19,891,400,727,3
+nocodb,nocodb/nocodb:2026.12.0,769,567,738,3
+stirling-pdf,stirlingtools/stirling-pdf:3.5.0,799,798,787,3
+trilium,ghcr.io/triliumnext/trilium:v0.108.1,69,49,68,3
+uptime-kuma,louislam/uptime-kuma:2.5.13,134,107,127,3
+vaultwarden,vaultwarden/server:1.38.0-alpine,26,26,26,3
