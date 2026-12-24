@@ -53,7 +53,7 @@ The test is [start-and-rest.sh](start-and-rest.sh), the numbers are in [start-an
 
 ## How little memory can n8n run with?
 
-We started n8n 2.50.19 with less and less memory (a hard limit, no swap) and watched each start for three minutes. No workflows, nobody using it.
+We started n8n 2.50.19 (the newest of the version 2 line) with less and less memory (a hard limit, no swap) and watched each start for three minutes. No workflows, nobody using it.
 
 | Memory it may use | Tries | Most it took, MB | Last minute, MB | Result |
 | --- | ---: | ---: | ---: | --- |
@@ -71,6 +71,8 @@ With 512 MB the page opens and n8n crashes about 16 seconds after its start, aga
 The test is [n8n-small-server.sh](n8n-small-server.sh), the numbers are in [n8n-small-server.csv](n8n-small-server.csv), and [every raw result is public](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-small-server.yml).
 
 ## n8n from 2020 to today
+
+**Correction, 24 December 2026:** 2.50.19 is the newest release of n8n's version 2 line, not the newest n8n. Version 3 is missing here. We are testing it now, and this section will change.
 
 ![Line chart: at rest n8n stayed near 140 MB until early 2025 and takes about 404 MB in December 2026. At its start it went from 158 to 930 MB.](n8n-memory-2020-to-2026.png)
 

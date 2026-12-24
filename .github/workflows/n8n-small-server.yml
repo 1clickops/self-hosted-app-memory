@@ -3,6 +3,9 @@ name: n8n on a small server
 on:
   workflow_dispatch:
     inputs:
+      version:
+        description: n8n's version
+        default: 2.50.19
       tries:
         description: "Limits to try, as JSON: the container's MB and the MB for --max-old-space-size, or none"
         default: '[{"limit":"none","heap":"none"},{"limit":"1024","heap":"none"},{"limit":"768","heap":"none"},{"limit":"512","heap":"none"},{"limit":"384","heap":"none"},{"limit":"none","heap":"512"},{"limit":"none","heap":"256"}]'
@@ -17,12 +20,13 @@ jobs:
       matrix:
         round: [1, 2, 3]
         try: ${{ fromJSON(inputs.tries) }}
-    name: limit ${{ matrix.try.limit }}, heap ${{ matrix.try.heap }}, round ${{ matrix.round }}
+    name: n8n ${{ inputs.version }}, limit ${{ matrix.try.limit }}, heap ${{ matrix.try.heap }}, round ${{ matrix.round }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - env:
+          IMAGE: n8nio/n8n:${{ inputs.version }}
           LIMIT: ${{ matrix.try.limit }}
           HEAP: ${{ matrix.try.heap }}
         run: |
