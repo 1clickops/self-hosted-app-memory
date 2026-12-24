@@ -20,7 +20,7 @@ watch_for() { # FROM TO: every reading between these two seconds after $began, o
   local ready=""
   while t=$(awk -v a="$EPOCHREALTIME" -v b="$began" 'BEGIN { printf "%.1f", a - b }') && awk -v t="$t" -v e="$2" 'BEGIN { exit !(t < e) }'; do
     if awk -v t="$t" -v s="$1" 'BEGIN { exit !(t >= s) }'; then m=$(now_mb || true); [ -z "$m" ] || echo "$t $m" >> "$log"; fi
-    if [ -z "$ready" ]; then code=$(curl -s -o /dev/null -m 1 -w '%{http_code}' http://127.0.0.1:8099/ || true); if [ "$code" -ge 200 ] && [ "$code" -lt 500 ]; then ready=$t; echo "page after ${t}s" >&2; fi; fi
+    if [ -z "$ready" ] && [ "$1" = 0 ]; then code=$(curl -s -o /dev/null -m 1 -w '%{http_code}' http://127.0.0.1:8099/ || true); if [ "$code" -ge 200 ] && [ "$code" -lt 500 ]; then ready=$t; echo "page after ${t}s" >&2; fi; fi
     sleep 0.4
   done
   [ -n "$ready" ] || [ "$1" != 0 ] || { echo "no page within $2 seconds" >&2; docker logs --tail 15 app >&2; exit 1; }
@@ -29,8 +29,8 @@ highest() { sort -k2 -n "$log" | tail -1 | awk '{ printf "%.0f", $2 }'; }
 average() { awk '{ s += $2 } END { printf "%.0f", s / NR }' "$log"; }
 
 began=$EPOCHREALTIME
-watch_for 0 "$start_s"; first=$(highest); awk 'NR % 20 == 1' "$log" >&2
+watch_for 0 "$start_s"; first=$(highest); awk 'NR % 4 == 1 { print "FIRST", $1, $2 }' "$log" >&2
 : > "$log"; watch_for "$rest_from" "$rest_to"; rest=$(average)
 : > "$log"; docker restart app >/dev/null; began=$EPOCHREALTIME
-watch_for 0 "$start_s"; again=$(highest)
+watch_for 0 "$start_s"; again=$(highest); awk 'NR % 4 == 1 { print "RESTART", $1, $2 }' "$log" >&2
 echo "RESULT,$name,$image,$first,$rest,$again"
