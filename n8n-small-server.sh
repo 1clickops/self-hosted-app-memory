@@ -20,6 +20,6 @@ done
 peak=$(sort -k2 -n "$log" | tail -1 | awk '{ printf "%.0f", $2 }'); rest=$(awk -v s="$((seconds - 60))" '$1 >= s { n++; x += $2 } END { printf "%.0f", n ? x / n : 0 }' "$log")
 restarts=$(docker inspect -f '{{.RestartCount}}' app); last=$(curl -s -o /dev/null -m 5 -w '%{http_code}' http://127.0.0.1:8099/ || true)
 awk 'NR % 4 == 1 { print "READ", $1, $2 }' "$log" >&2
-echo "--- its processes, resident MB" >&2; docker top app -eo rss,args 2>/dev/null | awk 'NR > 1 { printf "PROC %.0f %s\n", $1 / 1024, substr($0, index($0, $2), 110) }' >&2 || true
+echo "--- its processes, resident MB" >&2; docker top app -eo pid,rss,args 2>/dev/null | awk 'NR > 1 { r = $2; $1 = $2 = ""; printf "PROC %.0f %s\n", r / 1024, substr($0, 3, 110) }' >&2 || true
 echo "--- the last lines it wrote" >&2; docker logs --tail 12 app >&2 2>&1 || true
 echo "SMALL,$limit,$heap,$page,$peak,$rest,$restarts,$last"
