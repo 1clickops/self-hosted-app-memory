@@ -1,6 +1,11 @@
 # Does n8n start with little memory? Each line of the matrix on a clean machine, three times. Started by hand.
 name: n8n on a small server
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      tries:
+        description: "Limits to try, as JSON: the container's MB and the MB for --max-old-space-size, or none"
+        default: '[{"limit":"none","heap":"none"},{"limit":"1024","heap":"none"},{"limit":"768","heap":"none"},{"limit":"512","heap":"none"},{"limit":"384","heap":"none"},{"limit":"none","heap":"512"},{"limit":"none","heap":"256"}]'
 permissions:
   contents: read
 jobs:
@@ -11,14 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         round: [1, 2, 3]
-        try:
-          - { limit: none, heap: none }
-          - { limit: 1024, heap: none }
-          - { limit: 768, heap: none }
-          - { limit: 512, heap: none }
-          - { limit: 384, heap: none }
-          - { limit: none, heap: 512 }
-          - { limit: none, heap: 256 }
+        try: ${{ fromJSON(inputs.tries) }}
     name: limit ${{ matrix.try.limit }}, heap ${{ matrix.try.heap }}, round ${{ matrix.round }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
