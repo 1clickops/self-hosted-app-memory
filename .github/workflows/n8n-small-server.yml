@@ -1,0 +1,32 @@
+# Does n8n start with little memory? Each line of the matrix on a clean machine, three times. Started by hand.
+name: n8n on a small server
+on: { workflow_dispatch: {} }
+permissions:
+  contents: read
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        round: [1, 2, 3]
+        try:
+          - { limit: none, heap: none }
+          - { limit: 1024, heap: none }
+          - { limit: 768, heap: none }
+          - { limit: 512, heap: none }
+          - { limit: 384, heap: none }
+          - { limit: none, heap: 512 }
+          - { limit: none, heap: 256 }
+    name: limit ${{ matrix.try.limit }}, heap ${{ matrix.try.heap }}, round ${{ matrix.round }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - env:
+          LIMIT: ${{ matrix.try.limit }}
+          HEAP: ${{ matrix.try.heap }}
+        run: |
+          ./n8n-small-server.sh "$LIMIT" "$HEAP" | tee result.txt
+          grep SMALL result.txt >> "$GITHUB_STEP_SUMMARY"
