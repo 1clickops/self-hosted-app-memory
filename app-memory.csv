@@ -1,0 +1,189 @@
+app,what it does,most memory used (MB),its own databases,most memory its databases used (MB),databases measured with this app,page
+WordPress,Websites and blogs,632,"MySQL, included in the figure",,,https://www.1clickops.com/apps/wordpress
+Ackee,Website visitor statistics,141,MongoDB,165,yes,https://www.1clickops.com/apps/ackee
+Activepieces,Automations,2143,PostgreSQL and Redis,139,no,https://www.1clickops.com/apps/activepieces
+Actual Budget,Personal finance,249,,,,https://www.1clickops.com/apps/actual
+AFFiNE,"Docs, wikis and whiteboards",288,Redis,35,no,https://www.1clickops.com/apps/affine
+Agent Zero,AI assistant that does tasks for you,1822,,,,https://www.1clickops.com/apps/agent-zero
+An Otter Wiki,Simple wiki,99,,,,https://www.1clickops.com/apps/otterwiki
+AnythingLLM,Chat with your documents,542,,,,https://www.1clickops.com/apps/anythingllm
+ArchiveBox,Web page archive,371,,,,https://www.1clickops.com/apps/archivebox
+Audiobookshelf,Audiobooks and podcasts,82,,,,https://www.1clickops.com/apps/audiobookshelf
+Baserow,No-code database,2393,,,,https://www.1clickops.com/apps/baserow
+BentoPDF,PDF tools,4,,,,https://www.1clickops.com/apps/bentopdf
+Beszel,Server monitoring,13,,,,https://www.1clickops.com/apps/beszel
+Blinko,Quick notes,268,PostgreSQL,104,no,https://www.1clickops.com/apps/blinko
+Bonfire,Your own social network,1254,,,,https://www.1clickops.com/apps/bonfire
+BookOrbit,Your e-book and audiobook library,374,,,,https://www.1clickops.com/apps/bookorbit
+ByteStash,Code snippets,50,,,,https://www.1clickops.com/apps/bytestash
+Calnode,Booking page for meetings,144,,,,https://www.1clickops.com/apps/calnode
+Campfire,Group chat,294,,,,https://www.1clickops.com/apps/once-campfire
+CertMate,HTTPS certificates for your domains,86,,,,https://www.1clickops.com/apps/certmate
+Change Detection,Website change alerts,127,,,,https://www.1clickops.com/apps/changedetection
+Chatto,Team chat,35,,,,https://www.1clickops.com/apps/chatto
+Chatwoot,Customer chat and support inbox,913,Redis,6,yes,https://www.1clickops.com/apps/chatwoot
+Checkmate,Uptime monitoring and status pages,401,MongoDB,130,yes,https://www.1clickops.com/apps/checkmate
+Chevereto,Image hosting,38,MySQL,434,no,https://www.1clickops.com/apps/chevereto
+ChiefOnboarding,Onboard new staff,300,PostgreSQL,104,no,https://www.1clickops.com/apps/chiefonboarding
+CiviCRM,"Contacts, members and donations for a charity or club",105,MariaDB,162,yes,https://www.1clickops.com/apps/civicrm
+Claper,Live polls and questions for talks,230,PostgreSQL,104,no,https://www.1clickops.com/apps/claper
+ClassicPress,Website and blog,53,MariaDB,86,yes,https://www.1clickops.com/apps/classicpress
+code-server,VS Code in the browser,108,,,,https://www.1clickops.com/apps/code-server
+CodeX Docs,A simple documentation site,68,,,,https://www.1clickops.com/apps/codex-docs
+CommaFeed,RSS reader,94,,,,https://www.1clickops.com/apps/commafeed
+ConvertX,File converter,620,,,,https://www.1clickops.com/apps/convertx
+copyparty,File server,42,,,,https://www.1clickops.com/apps/copyparty
+CyberChef,Data conversion,5,,,,https://www.1clickops.com/apps/cyberchef
+Cypht,One webmail for all your mail accounts,67,MariaDB,97,yes,https://www.1clickops.com/apps/cypht
+Dagu,Scheduled jobs and workflows,65,,,,https://www.1clickops.com/apps/dagu
+Davis,Calendars and contacts for a family or team,87,MariaDB,162,no,https://www.1clickops.com/apps/davis
+Dawarich,Your location history on a map,889,Redis,22,yes,https://www.1clickops.com/apps/dawarich
+DBX,Look into your databases in the browser,13,,,,https://www.1clickops.com/apps/dbx
+Directus,Content for your website,267,,,,https://www.1clickops.com/apps/directus
+Docmost,Team wiki and documents,326,PostgreSQL and Redis,81,yes,https://www.1clickops.com/apps/docmost
+DocuSeal,Document signing,185,,,,https://www.1clickops.com/apps/docuseal
+Dolibarr,Business management (ERP and CRM),71,MariaDB,162,no,https://www.1clickops.com/apps/dolibarr
+Domain Locker,Keep track of your domain names,83,,,,https://www.1clickops.com/apps
+Dossier,Job search tracker,327,PostgreSQL,104,no,https://www.1clickops.com/apps/dossier
+draw.io,Diagram editor,29,,,,https://www.1clickops.com/apps/drawio
+drawDB,Draw database diagrams,7,,,,https://www.1clickops.com/apps/drawdb
+Drawnix,"Whiteboard, mind maps and flowcharts",1,,,,https://www.1clickops.com/apps/drawnix
+Dufs,Files in your browser,1,,,,https://www.1clickops.com/apps/dufs
+Erugo,Share files with a link,142,,,,https://www.1clickops.com/apps/erugo
+EspoCRM,Customers and sales,57,MariaDB,117,yes,https://www.1clickops.com/apps/espocrm
+Etherpad,Collaborative documents,351,,,,https://www.1clickops.com/apps/etherpad
+Excaliself,Whiteboard drawings,107,PostgreSQL,104,no,https://www.1clickops.com/apps/excaliself
+Executor,Your accounts for AI assistants,104,,,,https://www.1clickops.com/apps/executor
+Firefly III,Personal finances,83,PostgreSQL,35,yes,https://www.1clickops.com/apps/firefly-iii
+FitTrackee,Track your workouts,245,,,,https://www.1clickops.com/apps/fittrackee
+flatnotes,Notes,49,,,,https://www.1clickops.com/apps/flatnotes
+FMD Server,Find your lost Android phone,6,,,,https://www.1clickops.com/apps/fmd-server
+Folio,Team wiki,302,PostgreSQL and Redis,70,yes,https://www.1clickops.com/apps/folio
+Forgejo,Git hosting,104,PostgreSQL,104,no,https://www.1clickops.com/apps/forgejo
+FreeScout,Shared support inbox,116,MariaDB,162,no,https://www.1clickops.com/apps/freescout
+FreshRSS,RSS reader,22,,,,https://www.1clickops.com/apps/freshrss
+Fusion,A lightweight news and blog reader,5,,,,https://www.1clickops.com/apps/fusion
+GatherGate,Collect documents from clients,34,,,,https://www.1clickops.com/apps/gathergate
+Ghost,Publishing platform,214,,,,https://www.1clickops.com/apps/ghost
+Gitea,Git hosting,171,,,,https://www.1clickops.com/apps/gitea
+Gitea Mirror,Copy your GitHub repositories to your own Gitea,22,,,,https://www.1clickops.com/apps/gitea-mirror
+GlitchTip,Error tracking,174,PostgreSQL and Redis,139,no,https://www.1clickops.com/apps/glitchtip
+GoatCounter,Website visitor stats,32,,,,https://www.1clickops.com/apps/goatcounter
+Gotify,Push notifications,6,,,,https://www.1clickops.com/apps/gotify
+Grafana,Dashboards,256,,,,https://www.1clickops.com/apps/grafana
+Gramps Web,Family tree,202,,,,https://www.1clickops.com/apps/gramps-web
+Grimmory,Your e-book library,988,MariaDB,162,no,https://www.1clickops.com/apps/grimmory
+Grocy,Household ERP,34,,,,https://www.1clickops.com/apps/grocy
+Homarr,Start page,667,,,,https://www.1clickops.com/apps/homarr
+Huginn,Agents that watch the web for you,518,PostgreSQL,33,yes,https://www.1clickops.com/apps/huginn
+Immich,Photos and videos,2694,Redis,35,no,https://www.1clickops.com/apps/immich
+InfluxDB,A database for measurements over time,51,,,,https://www.1clickops.com/apps/influxdb
+Inkvoice,Invoices and quotes,52,,,,https://www.1clickops.com/apps/inkvoice
+Instatic,Website builder,126,,,,https://www.1clickops.com/apps/instatic
+InvoiceShelf,Invoices and estimates,123,PostgreSQL,104,no,https://www.1clickops.com/apps/invoiceshelf
+IT Tools,Handy everyday tools,6,,,,https://www.1clickops.com/apps/it-tools
+Itemized,Home inventory and expiry dates,5,,,,https://www.1clickops.com/apps/itemized
+Joomla,Website and content management,92,MariaDB,128,yes,https://www.1clickops.com/apps/joomla
+Kaneo,Projects and tasks,399,PostgreSQL,50,yes,https://www.1clickops.com/apps/kaneo
+Kener,Status page,367,PostgreSQL and Redis,74,yes,https://www.1clickops.com/apps/kener
+Keycloak,One sign-in for your apps,882,PostgreSQL,59,yes,https://www.1clickops.com/apps/keycloak
+Kimai,Time tracking,127,MySQL,434,yes,https://www.1clickops.com/apps/kimai
+KitchenOwl,"Shopping lists, recipes and meal plans",171,,,,https://www.1clickops.com/apps/kitchenowl
+Koel,Your own music streaming,84,PostgreSQL,104,no,https://www.1clickops.com/apps/koel
+Komari,Watch your servers' health,29,,,,https://www.1clickops.com/apps/komari-monitor
+Kutt,Short links,215,,,,https://www.1clickops.com/apps/kutt
+Label Studio,Label data for AI,299,PostgreSQL,104,no,https://www.1clickops.com/apps/labelstudio
+Langflow,Build AI assistants and agents,1348,PostgreSQL,104,no,https://www.1clickops.com/apps/langflow
+LaraPaper,Server for TRMNL e-ink displays,211,,,,https://www.1clickops.com/apps/trmnl-larapaper
+LeafWiki,A simple wiki in folders,12,,,,https://www.1clickops.com/apps/leafwiki
+Leantime,"Projects, goals and time",191,MySQL,434,no,https://www.1clickops.com/apps/leantime
+Legejo,E-book library,14,,,,https://www.1clickops.com/apps/legejo
+LibreDesk,Customer support inbox,47,PostgreSQL and Redis,139,yes,https://www.1clickops.com/apps/libredesk
+LibreTranslate,Translation API,430,,,,https://www.1clickops.com/apps
+Life Console,Week planner,116,PostgreSQL,104,no,https://www.1clickops.com/apps/life-console
+LimeSurvey,Surveys and questionnaires,41,MariaDB,97,yes,https://www.1clickops.com/apps/limesurvey
+LinkAce,Bookmarks for you or your team,211,MariaDB,162,no,https://www.1clickops.com/apps/linkace
+linkding,Bookmarks,182,,,,https://www.1clickops.com/apps/linkding
+Listmonk,Newsletters,31,PostgreSQL,36,yes,https://www.1clickops.com/apps/listmonk
+LubeLogger,Car maintenance log,42,,,,https://www.1clickops.com/apps/lubelogger
+Lychee,Photo albums,210,PostgreSQL,104,no,https://www.1clickops.com/apps/lychee
+Mailpit,Email testing,7,,,,https://www.1clickops.com/apps/mailpit
+marimo,Python notebooks,82,,,,https://www.1clickops.com/apps/marimo
+Mattermost,Team chat,416,PostgreSQL,62,yes,https://www.1clickops.com/apps/mattermost
+Mautic,Email marketing and campaigns,94,MariaDB,120,yes,https://www.1clickops.com/apps/mautic
+MAZANOKE,Picture shrinker,14,,,,https://www.1clickops.com/apps/mazanoke
+MCPHub,One address for your AI tools,158,,,,https://www.1clickops.com/apps/mcphub
+Mealie,Recipe manager,298,,,,https://www.1clickops.com/apps/mealie
+Memos,Quick notes,80,,,,https://www.1clickops.com/apps/memos
+Metabase,Business intelligence,2192,,,,https://www.1clickops.com/apps/metabase
+MindsDB,Ask your data questions with AI,684,,,,https://www.1clickops.com/apps/mindsdb
+Miniflux,News reader,15,PostgreSQL,61,yes,https://www.1clickops.com/apps/miniflux
+Monica,Personal relationships,138,MariaDB,162,no,https://www.1clickops.com/apps/monica
+MyLinks,Bookmarks,145,PostgreSQL,104,no,https://www.1clickops.com/apps/my-links
+n8n,Workflow automation,958,,,,https://www.1clickops.com/apps/n8n
+Nextcloud,"Files, calendar and contacts",281,PostgreSQL,50,yes,https://www.1clickops.com/apps/nextcloud
+Nitropage,Website builder,170,,,,https://www.1clickops.com/apps/nitropage
+NocoDB,Airtable alternative,729,,,,https://www.1clickops.com/apps/nocodb
+Node-RED,Event wiring,162,,,,https://www.1clickops.com/apps/node-red
+Odoo,"Run your business: sales, invoices, stock and more",179,PostgreSQL,104,no,https://www.1clickops.com/apps/odoo
+OmniTools,Everyday file tools,9,,,,https://www.1clickops.com/apps/omni-tools
+Ontime,Timers and running order for live events,45,,,,https://www.1clickops.com/apps/ontime
+Open WebUI,Chat interface for LLMs,594,,,,https://www.1clickops.com/apps/open-webui
+OpenCloud,Files and sharing,248,,,,https://www.1clickops.com/apps/opencloud
+OpenCode,An AI coding agent in your browser,105,,,,https://www.1clickops.com/apps/opencode
+Opengist,Self-hosted pastebin,25,,,,https://www.1clickops.com/apps/opengist
+OpenHabitTracker,"Habits, tasks and notes",87,,,,https://www.1clickops.com/apps/openhabittracker
+Openinary,Images and videos for your website,361,,,,https://www.1clickops.com/apps/openinary
+OpenList,All your files and cloud drives on one page,17,,,,https://www.1clickops.com/apps
+OpenObserve,"Logs, metrics and traces",287,,,,https://www.1clickops.com/apps/openobserve
+OpenTodo,Tasks and to-do lists,19,,,,https://www.1clickops.com/apps/opentodo
+PairDrop,Send files between devices,46,,,,https://www.1clickops.com/apps/pairdrop
+Paperless-ngx,"Paperwork, scanned and searchable",696,PostgreSQL and Redis,139,no,https://www.1clickops.com/apps/paperless-ngx
+Part-DB,Electronics parts inventory,161,PostgreSQL,39,yes,https://www.1clickops.com/apps/part-db
+pgAdmin,PostgreSQL admin,228,,,,https://www.1clickops.com/apps/pgadmin
+PhotoPrism,Photo library,271,MariaDB,162,no,https://www.1clickops.com/apps/photoprism
+PiGallery2,A fast photo gallery,323,,,,https://www.1clickops.com/apps/pigallery2
+Planka,Task boards,175,PostgreSQL,104,no,https://www.1clickops.com/apps/planka
+Plausible,Website visitor stats,609,PostgreSQL,104,no,https://www.1clickops.com/apps/plausible
+Pocket ID,Passkey sign-in for your other apps,86,,,,https://www.1clickops.com/apps/pocket-id
+PodFetch,Podcasts,9,,,,https://www.1clickops.com/apps/podfetch
+Prefect,Schedule and watch your Python workflows,178,PostgreSQL,104,no,https://www.1clickops.com/apps/prefect
+PrivatePaste,Clipboard sync between your devices,172,,,,https://www.1clickops.com/apps/privatepaste
+ProjectSend,Send files to your clients,214,MySQL and Redis,469,no,https://www.1clickops.com/apps/projectsend
+PsiTransfer,Send big files with a link,50,,,,https://www.1clickops.com/apps/psitransfer
+Quire Ink,Personal blog,52,,,,https://www.1clickops.com/apps/quireink
+Radicale,"Calendars and contacts, small and simple",31,,,,https://www.1clickops.com/apps/radicale
+Readeck,Read-later,87,,,,https://www.1clickops.com/apps/readeck
+RStudio Server,"R for data analysis, in the browser",118,,,,https://www.1clickops.com/apps
+Rustrak,Error tracking for your apps,24,,,,https://www.1clickops.com/apps/rustrak
+Semaphore UI,Run Ansible and Terraform from a page,21,PostgreSQL,104,no,https://www.1clickops.com/apps/semaphore
+SendDock,Email newsletters,13,PostgreSQL and Redis,139,no,https://www.1clickops.com/apps/senddock
+SerpBear,Track where your site ranks on Google,106,,,,https://www.1clickops.com/apps/serpbear
+Sessy,Track e-mails sent with Amazon SES,264,,,,https://www.1clickops.com/apps/sessy
+ShopNex,Online shop,247,PostgreSQL,104,no,https://www.1clickops.com/apps/shopnex
+SilverBullet,Notes,29,,,,https://www.1clickops.com/apps/silverbullet
+SiYuan,Notes and knowledge base,65,,,,https://www.1clickops.com/apps/siyuan
+SnappyMail,Webmail for your own mail server,59,,,,https://www.1clickops.com/apps/snappymail
+Snipe-IT,Track equipment and licences,127,MariaDB,118,yes,https://www.1clickops.com/apps/snipe-it
+Squidex,A headless content manager,160,MongoDB,165,no,https://www.1clickops.com/apps/squidex
+Statping-ng,Status page and uptime checks,10,,,,https://www.1clickops.com/apps/statping-ng
+Stirling PDF,PDF tools,1110,,,,https://www.1clickops.com/apps/stirling-pdf
+Syncthing,File sync,22,,,,https://www.1clickops.com/apps/syncthing
+Tandoor Recipes,Recipes and meal plans,838,PostgreSQL,104,no,https://www.1clickops.com/apps/tandoor-recipes
+TimeTagger,Simple time tracking,73,,,,https://www.1clickops.com/apps/timetagger
+Tolgee,Translations for your app or website,2194,PostgreSQL,75,yes,https://www.1clickops.com/apps/tolgee
+Trilium Notes,Knowledge base,69,,,,https://www.1clickops.com/apps/trilium
+Umami,"Simple, private website statistics",244,PostgreSQL,104,no,https://www.1clickops.com/apps/umami
+Unleash,Feature flags,269,PostgreSQL,49,yes,https://www.1clickops.com/apps/unleash
+Uptime Kotlin,Uptime monitoring and status pages,61,PostgreSQL,104,no,https://www.1clickops.com/apps/uptime-kotlin
+Uptime Kuma,Uptime monitoring,135,,,,https://www.1clickops.com/apps/uptime-kuma
+Vaultwarden,Password manager,24,,,,https://www.1clickops.com/apps/vaultwarden
+Verdaccio,Private npm registry,102,,,,https://www.1clickops.com/apps/verdaccio
+Vikunja,To-do and projects,28,,,,https://www.1clickops.com/apps/vikunja
+Wiki.js,Team wiki,86,,,,https://www.1clickops.com/apps/wiki-js
+Windshift,Projects and tasks for teams,33,,,,https://www.1clickops.com/apps/windshift
+WriteFreely,A simple blog for your writing,16,,,,https://www.1clickops.com/apps/writefreely
+yarr,A simple news and blog reader,4,,,,https://www.1clickops.com/apps/yarr
+YOURLS,Short links,24,MySQL,362,yes,https://www.1clickops.com/apps/yourls
+Yuvomi,Family planner,211,,,,https://www.1clickops.com/apps/yuvomi
+Zipline,Share files and screenshots,360,PostgreSQL,104,no,https://www.1clickops.com/apps/zipline

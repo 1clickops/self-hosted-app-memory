@@ -1,0 +1,65 @@
+import csv
+R=list(csv.DictReader(open('app-memory.csv',newline=''))); K='most memory used (MB)'; D='most memory its databases used (MB)'
+A=[r for r in R if not r['its own databases']]; m=sorted(int(r[K]) for r in A); assert len(R)==188 and len(A)==118
+B=[('up to 50 MB',0,50),('51 to 100 MB',51,100),('101 to 250 MB',101,250),('251 to 500 MB',251,500),('501 to 1000 MB',501,1000),('over 1000 MB',1001,10**6)]
+n=[(t,sum(a<=v<=b for v in m)) for t,a,b in B]; assert sum(x for _,x in n)==118; print(n)
+for name,bg,ink,soft,bar in (('chart-light',"#ffffff","#1f2328","#59636e","#2a78d6"),('chart-dark',"#0d1117","#f0f6fc","#9198a1","#3987e5")):
+    s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Of 118 apps without a separate database, '+'; '.join(f'{c} used {t}' for t,c in n)+f'"><rect width="760" height="310" fill="{bg}"/><text x="24" y="34" font-size="18" font-weight="600" fill="{ink}">118 apps that need no separate database, by the most memory each used</text>']
+    for i,(t,c) in enumerate(n):
+        y=62+i*39; w=c/46*480; s.append(f'<text x="150" y="{y+17}" font-size="14" text-anchor="end" fill="{soft}">{t}</text><path d="M162 {y}h{w-4:.1f}a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-{w-4:.1f}z" fill="{bar}"/><text x="{162+w+10:.1f}" y="{y+17}" font-size="14" font-weight="600" fill="{ink}">{c} apps</text>')
+    open(name+'.svg','w').write(''.join(s)+'</svg>\n')
+def row(r):
+    db=r['its own databases']; inc='included' in db
+    d='none' if not db else ('MySQL, already counted' if inc else f"{db}, {r[D]} MB"+('' if r['databases measured with this app']=='yes' else ' *'))
+    return f"| {r['app']} | {r['what it does']} | {int(r[K]):,} | {d} |"
+T='\n'.join(row(r) for r in sorted(R,key=lambda r:(int(r[K]),r['app'].lower())))
+open('README.md','w').write(f'''# How much memory do self-hosted apps use?
+
+We installed 188 self-hosted apps, one at a time, and wrote down the most memory each one used. This is the whole table.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg"><img src="chart-light.svg" alt="Bar chart. Of 118 apps without a separate database, {'; '.join(f'{c} used {t}' for t,c in n)}." width="760"></picture>
+
+- 118 of the 188 apps need no separate database. Half of those used 83 MB or less.
+- 46 of them used 50 MB or less.
+- 163 of all 188 stayed at or under 512 MB, their databases not counted.
+
+**Get the data:** [app-memory.csv](app-memory.csv), copied on 24 December 2026. The newest version is always [on our website](https://www.1clickops.com/press/app-memory.csv).
+
+## What the numbers mean
+
+- **It is a quiet app.** Nobody was using it and it had no data. Your number grows with your visitors and your files.
+- **It is the start, not a normal day.** We read `docker stats` every few seconds, from the start until the first real page opened, and a few seconds more. A very short peak between two looks can be missed.
+- **The app's own containers.** All parts of an app are counted together. A separate database is in its own column.
+- **The test servers** had 4 or 6 processor cores and 11 to 19 GB of memory. An app that takes more when it finds more can use less on a small server.
+- Measured in December 2026. A newer version of an app can be different.
+
+So treat it as the least you need, and leave room. We add 50 % when we work out a server size.
+
+## Measure your own
+
+[peak-memory.sh](peak-memory.sh) does the same for any Docker Compose project. Start it first, then start the app in another window:
+
+```bash
+./peak-memory.sh my-project 120
+```
+
+It prints each new peak, and the highest one at the end.
+
+## Did you get another number?
+
+Please open an issue with the app, its version and what you measured. Real use with real data is the part we can't test here, so those numbers help most.
+
+You can use this table in an article or a project. Please link to where you got it.
+
+## Who made this
+
+[1ClickOps](https://www.1clickops.com), a paid service that installs apps like these on a server you rent. We needed the numbers to tell people [what size of server to get](https://www.1clickops.com/server-size). The table does not depend on us: every app here also runs without 1ClickOps. An AI assistant helped write this page. The numbers come from the test.
+
+## All 188 apps
+
+Smallest first, in MB. A star (*) means we have not measured the database with this app, so it shows the most that a database of that kind used beside another app.
+
+| App | What it does | App, MB | Separate database |
+| --- | --- | ---: | --- |
+{T}
+''')
