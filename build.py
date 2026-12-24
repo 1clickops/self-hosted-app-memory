@@ -88,6 +88,14 @@ Guides often say that a quiet n8n needs about 100 MB. That was nearly true until
 
 {len(VL)} versions, 3 runs each, the middle one: [n8n-versions.csv](n8n-versions.csv). The chart leaves out {L2}, which came out after version 3. [Every raw result](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-versions.yml).
 
+### n8n 3: how much memory does it need?
+
+| Version | Published | At rest, MB | At its start, MB |
+| --- | --- | ---: | ---: |
+{chr(10).join(f"| {r['version']} | {r['published']} | {r['at_rest_mb']} | {r['first_start_mb']} |" for r in VL if r['version'].startswith('3.'))}
+
+So version 3 needs about as much as the last versions of n8n 2 ({L2}: {VV[L2]['at_rest_mb']} MB at rest, {VV[L2]['first_start_mb']} MB at its start). Give it 640 MB or more. With 512 MB, 3.7.5 crashes: see [above](#how-little-memory-can-n8n-run-with). That is an empty n8n: your workflows come on top.
+
 ## Measure your own
 
 [peak-memory.sh](peak-memory.sh) does the same for any Docker Compose project. Start it first, then start the app in another window:
