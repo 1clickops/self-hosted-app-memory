@@ -1,0 +1,51 @@
+# Measures each app on a clean machine of its own: first start, at rest, restart. Started by hand.
+name: Start and rest
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Names of the apps to measure, with a space between them (empty: all)"
+        default: ""
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: vaultwarden, image: "vaultwarden/server:1.38.0-alpine", port: 80, data: /data, env: "SIGNUPS_ALLOWED=false" }
+          - { name: freshrss, image: "freshrss/freshrss:1.31.0", port: 80, data: /var/www/FreshRSS/data, env: "" }
+          - { name: memos, image: "ghcr.io/usememos/memos:26.11.3", port: 5230, data: /var/opt/memos, env: "" }
+          - { name: changedetection, image: "ghcr.io/dgtlmoon/changedetection.io:0.71.5", port: 5000, data: /datastore, env: "" }
+          - { name: uptime-kuma, image: "louislam/uptime-kuma:2.5.13", port: 3001, data: /app/data, env: "" }
+          - { name: gitea, image: "gitea/gitea:28.5.0", port: 3000, data: /data, env: "" }
+          - { name: trilium, image: "ghcr.io/triliumnext/trilium:v0.108.1", port: 8080, data: /home/node/trilium-data, env: "" }
+          - { name: ghost, image: "ghost:6.85.0-alpine", port: 2368, data: /var/lib/ghost/content, env: "NODE_ENV=production database__client=sqlite3 database__connection__filename=/var/lib/ghost/content/data/ghost.db database__useNullAsDefault=true url=http://127.0.0.1:8099" }
+          - { name: grafana, image: "grafana/grafana:13.4.1", port: 3000, data: /var/lib/grafana, env: "" }
+          - { name: mealie, image: "ghcr.io/mealie-recipes/mealie:v3.33.0", port: 9000, data: /app/data, env: "" }
+          - { name: nocodb, image: "nocodb/nocodb:2026.12.0", port: 8080, data: /usr/app/data, env: "" }
+          - { name: n8n, image: "n8nio/n8n:2.50.19", port: 5678, data: /home/node/.n8n, env: "N8N_PORT=5678 GENERIC_TIMEZONE=UTC" }
+          - { name: stirling-pdf, image: "stirlingtools/stirling-pdf:3.5.0", port: 8080, data: /configs, env: "" }
+          - { name: metabase, image: "metabase/metabase:v0.66.3.1", port: 3000, data: /metabase-data, env: "MB_DB_FILE=/metabase-data/metabase.db" }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Measure
+        env:
+          ONLY: ${{ inputs.only }}
+          NAME: ${{ matrix.name }}
+          IMAGE: ${{ matrix.image }}
+          PORT: ${{ matrix.port }}
+          DATA: ${{ matrix.data }}
+          SETTINGS: ${{ matrix.env }}
+        run: |
+          case " $ONLY " in "  "|*" $NAME "*) ;; *) echo "not asked for"; exit 0;; esac
+          nproc; free -m | sed -n 2p; docker version -f '{{.Server.Version}}'
+          read -ra settings <<< "$SETTINGS"
+          ./start-and-rest.sh "$NAME" "$IMAGE" "$PORT" "$DATA" "${settings[@]}" | tee result.txt
+          grep RESULT result.txt >> "$GITHUB_STEP_SUMMARY"
