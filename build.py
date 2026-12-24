@@ -49,7 +49,7 @@ We measured {len(S)} of the apps again, {RUNS} times each, on a clean machine of
 | --- | ---: | ---: | ---: |
 {SR}
 
-One app stands out: **n8n** takes about {int(N[A1]):,} MB for its first half minute, then drops to about {int(N[A2]):,} MB. Its page opens long before that, so you don't see it. On a server with 1 GB, that half minute is what decides.
+One app stands out: **n8n** takes about {int(N[A1]):,} MB for its first half minute, then drops to about {int(N[A2]):,} MB. Its page opens long before that, so you don't see it. That was on a machine with 16 GB. With less memory it takes less: we are testing how little is enough.
 
 ![Line chart of n8n's memory after its start: about 890 MB until second 31, then about 400 MB. Its page opens after 4.4 seconds.](n8n-memory-first-minute.png)
 
