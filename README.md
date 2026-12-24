@@ -41,7 +41,7 @@ We measured 14 of the apps again, 3 times each, on a clean machine of its own wi
 | vaultwarden | 26 | 26 | 26 |
 | mealie | 278 | 281 | 257 |
 
-One app stands out: **n8n** takes about 891 MB for its first half minute, then drops to about 400 MB. Its page opens long before that, so you don't see it. That was on a machine with 16 GB. With less memory it takes less: we are testing how little is enough.
+One app stands out: **n8n** takes about 891 MB for its first half minute, then drops to about 400 MB. Its page opens long before that, so you don't see it. That was on a machine with 16 GB; [with less memory it takes less](#how-little-memory-can-n8n-run-with).
 
 ![Line chart of n8n's memory after its start: about 890 MB until second 31, then about 400 MB. Its page opens after 4.4 seconds.](n8n-memory-first-minute.png)
 
@@ -50,6 +50,33 @@ One app stands out: **n8n** takes about 891 MB for its first half minute, then d
 Of the other 13, 7 hardly change (15 % or less), and none takes more than 42 % extra to start.
 
 The test is [start-and-rest.sh](start-and-rest.sh), the numbers are in [start-and-rest.csv](start-and-rest.csv). It ran on GitHub's own machines, so [every raw result is public](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/start-and-rest.yml). These numbers can differ from the big table below, because the machines are different.
+
+## How little memory can n8n run with?
+
+We started n8n 2.50.19 with less and less memory (a hard limit, no swap) and watched each start for three minutes. No workflows, nobody using it.
+
+| Memory it may use | Tries | Most it took, MB | Last minute, MB | Result |
+| --- | ---: | ---: | ---: | --- |
+| no limit (16 GB machine) | 6 | 904 | 402 | runs |
+| 4096 MB | 3 | 858 | 399 | runs |
+| 2048 MB | 3 | 750 | 387 | runs |
+| 1024 MB | 3 | 606 | 369 | runs |
+| 768 MB | 3 | 579 | 376 | runs |
+| 640 MB | 3 | 513 | 369 | runs |
+| 512 MB | 6 | 436 | - | crashed 10 times in 3 minutes |
+| 384 MB | 3 | 383 | - | crashed 11 times in 3 minutes |
+
+With 512 MB the page opens and n8n crashes about 16 seconds after its start, again and again. Node.js keeps about half of the memory it may use for the program's own data, and 256 MB is too little for this version. `NODE_OPTIONS=--max-old-space-size=320` made it run in all 6 tries, but with 487 to 511 of its 512 MB in use before any work. With 384 or 448 the whole container goes over 512 MB and Linux kills it.
+
+The test is [n8n-small-server.sh](n8n-small-server.sh), the numbers are in [n8n-small-server.csv](n8n-small-server.csv), and [every raw result is public](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-small-server.yml).
+
+## n8n from 2020 to today
+
+![Line chart: at rest n8n stayed near 140 MB until early 2025 and takes about 404 MB in December 2026. At its start it went from 158 to 930 MB.](n8n-memory-2020-to-2026.png)
+
+Guides often say that a quiet n8n needs about 100 MB. That was nearly true until early 2025. Version 1.120 (November 2025) took 192 MB at rest, 2.0 (December 2025) 266 MB, and 2.50.19 takes 404 MB. Part of it is the task runner, a second program that n8n starts by default since version 2.0. It took up to 129 MB.
+
+16 versions, 3 runs each, the middle one: [n8n-versions.csv](n8n-versions.csv). [Every raw result](https://github.com/1clickops/self-hosted-app-memory/actions/workflows/n8n-versions.yml).
 
 ## Measure your own
 
@@ -77,191 +104,4 @@ Smallest first, in MB. A star (*) means we have not measured the database with t
 
 | App | What it does | App, MB | Separate database |
 | --- | --- | ---: | --- |
-| Drawnix | Whiteboard, mind maps and flowcharts | 1 | none |
-| Dufs | Files in your browser | 1 | none |
-| BentoPDF | PDF tools | 4 | none |
-| yarr | A simple news and blog reader | 4 | none |
-| CyberChef | Data conversion | 5 | none |
-| Fusion | A lightweight news and blog reader | 5 | none |
-| Itemized | Home inventory and expiry dates | 5 | none |
-| FMD Server | Find your lost Android phone | 6 | none |
-| Gotify | Push notifications | 6 | none |
-| IT Tools | Handy everyday tools | 6 | none |
-| drawDB | Draw database diagrams | 7 | none |
-| Mailpit | Email testing | 7 | none |
-| OmniTools | Everyday file tools | 9 | none |
-| PodFetch | Podcasts | 9 | none |
-| Statping-ng | Status page and uptime checks | 10 | none |
-| LeafWiki | A simple wiki in folders | 12 | none |
-| Beszel | Server monitoring | 13 | none |
-| DBX | Look into your databases in the browser | 13 | none |
-| SendDock | Email newsletters | 13 | PostgreSQL and Redis, 139 MB * |
-| Legejo | E-book library | 14 | none |
-| MAZANOKE | Picture shrinker | 14 | none |
-| Miniflux | News reader | 15 | PostgreSQL, 61 MB |
-| WriteFreely | A simple blog for your writing | 16 | none |
-| OpenList | All your files and cloud drives on one page | 17 | none |
-| OpenTodo | Tasks and to-do lists | 19 | none |
-| Semaphore UI | Run Ansible and Terraform from a page | 21 | PostgreSQL, 104 MB * |
-| FreshRSS | RSS reader | 22 | none |
-| Gitea Mirror | Copy your GitHub repositories to your own Gitea | 22 | none |
-| Syncthing | File sync | 22 | none |
-| Rustrak | Error tracking for your apps | 24 | none |
-| Vaultwarden | Password manager | 24 | none |
-| YOURLS | Short links | 24 | MySQL, 362 MB |
-| Opengist | Self-hosted pastebin | 25 | none |
-| Vikunja | To-do and projects | 28 | none |
-| draw.io | Diagram editor | 29 | none |
-| Komari | Watch your servers' health | 29 | none |
-| SilverBullet | Notes | 29 | none |
-| Listmonk | Newsletters | 31 | PostgreSQL, 36 MB |
-| Radicale | Calendars and contacts, small and simple | 31 | none |
-| GoatCounter | Website visitor stats | 32 | none |
-| Windshift | Projects and tasks for teams | 33 | none |
-| GatherGate | Collect documents from clients | 34 | none |
-| Grocy | Household ERP | 34 | none |
-| Chatto | Team chat | 35 | none |
-| Chevereto | Image hosting | 38 | MySQL, 434 MB * |
-| LimeSurvey | Surveys and questionnaires | 41 | MariaDB, 97 MB |
-| copyparty | File server | 42 | none |
-| LubeLogger | Car maintenance log | 42 | none |
-| Ontime | Timers and running order for live events | 45 | none |
-| PairDrop | Send files between devices | 46 | none |
-| LibreDesk | Customer support inbox | 47 | PostgreSQL and Redis, 139 MB |
-| flatnotes | Notes | 49 | none |
-| ByteStash | Code snippets | 50 | none |
-| PsiTransfer | Send big files with a link | 50 | none |
-| InfluxDB | A database for measurements over time | 51 | none |
-| Inkvoice | Invoices and quotes | 52 | none |
-| Quire Ink | Personal blog | 52 | none |
-| ClassicPress | Website and blog | 53 | MariaDB, 86 MB |
-| EspoCRM | Customers and sales | 57 | MariaDB, 117 MB |
-| SnappyMail | Webmail for your own mail server | 59 | none |
-| Uptime Kotlin | Uptime monitoring and status pages | 61 | PostgreSQL, 104 MB * |
-| Dagu | Scheduled jobs and workflows | 65 | none |
-| SiYuan | Notes and knowledge base | 65 | none |
-| Cypht | One webmail for all your mail accounts | 67 | MariaDB, 97 MB |
-| CodeX Docs | A simple documentation site | 68 | none |
-| Trilium Notes | Knowledge base | 69 | none |
-| Dolibarr | Business management (ERP and CRM) | 71 | MariaDB, 162 MB * |
-| TimeTagger | Simple time tracking | 73 | none |
-| Memos | Quick notes | 80 | none |
-| Audiobookshelf | Audiobooks and podcasts | 82 | none |
-| marimo | Python notebooks | 82 | none |
-| Domain Locker | Keep track of your domain names | 83 | none |
-| Firefly III | Personal finances | 83 | PostgreSQL, 35 MB |
-| Koel | Your own music streaming | 84 | PostgreSQL, 104 MB * |
-| CertMate | HTTPS certificates for your domains | 86 | none |
-| Pocket ID | Passkey sign-in for your other apps | 86 | none |
-| Wiki.js | Team wiki | 86 | none |
-| Davis | Calendars and contacts for a family or team | 87 | MariaDB, 162 MB * |
-| OpenHabitTracker | Habits, tasks and notes | 87 | none |
-| Readeck | Read-later | 87 | none |
-| Joomla | Website and content management | 92 | MariaDB, 128 MB |
-| CommaFeed | RSS reader | 94 | none |
-| Mautic | Email marketing and campaigns | 94 | MariaDB, 120 MB |
-| An Otter Wiki | Simple wiki | 99 | none |
-| Verdaccio | Private npm registry | 102 | none |
-| Executor | Your accounts for AI assistants | 104 | none |
-| Forgejo | Git hosting | 104 | PostgreSQL, 104 MB * |
-| CiviCRM | Contacts, members and donations for a charity or club | 105 | MariaDB, 162 MB |
-| OpenCode | An AI coding agent in your browser | 105 | none |
-| SerpBear | Track where your site ranks on Google | 106 | none |
-| Excaliself | Whiteboard drawings | 107 | PostgreSQL, 104 MB * |
-| code-server | VS Code in the browser | 108 | none |
-| FreeScout | Shared support inbox | 116 | MariaDB, 162 MB * |
-| Life Console | Week planner | 116 | PostgreSQL, 104 MB * |
-| RStudio Server | R for data analysis, in the browser | 118 | none |
-| InvoiceShelf | Invoices and estimates | 123 | PostgreSQL, 104 MB * |
-| Instatic | Website builder | 126 | none |
-| Change Detection | Website change alerts | 127 | none |
-| Kimai | Time tracking | 127 | MySQL, 434 MB |
-| Snipe-IT | Track equipment and licences | 127 | MariaDB, 118 MB |
-| Uptime Kuma | Uptime monitoring | 135 | none |
-| Monica | Personal relationships | 138 | MariaDB, 162 MB * |
-| Ackee | Website visitor statistics | 141 | MongoDB, 165 MB |
-| Erugo | Share files with a link | 142 | none |
-| Calnode | Booking page for meetings | 144 | none |
-| MyLinks | Bookmarks | 145 | PostgreSQL, 104 MB * |
-| MCPHub | One address for your AI tools | 158 | none |
-| Squidex | A headless content manager | 160 | MongoDB, 165 MB * |
-| Part-DB | Electronics parts inventory | 161 | PostgreSQL, 39 MB |
-| Node-RED | Event wiring | 162 | none |
-| Nitropage | Website builder | 170 | none |
-| Gitea | Git hosting | 171 | none |
-| KitchenOwl | Shopping lists, recipes and meal plans | 171 | none |
-| PrivatePaste | Clipboard sync between your devices | 172 | none |
-| GlitchTip | Error tracking | 174 | PostgreSQL and Redis, 139 MB * |
-| Planka | Task boards | 175 | PostgreSQL, 104 MB * |
-| Prefect | Schedule and watch your Python workflows | 178 | PostgreSQL, 104 MB * |
-| Odoo | Run your business: sales, invoices, stock and more | 179 | PostgreSQL, 104 MB * |
-| linkding | Bookmarks | 182 | none |
-| DocuSeal | Document signing | 185 | none |
-| Leantime | Projects, goals and time | 191 | MySQL, 434 MB * |
-| Gramps Web | Family tree | 202 | none |
-| Lychee | Photo albums | 210 | PostgreSQL, 104 MB * |
-| LaraPaper | Server for TRMNL e-ink displays | 211 | none |
-| LinkAce | Bookmarks for you or your team | 211 | MariaDB, 162 MB * |
-| Yuvomi | Family planner | 211 | none |
-| Ghost | Publishing platform | 214 | none |
-| ProjectSend | Send files to your clients | 214 | MySQL and Redis, 469 MB * |
-| Kutt | Short links | 215 | none |
-| pgAdmin | PostgreSQL admin | 228 | none |
-| Claper | Live polls and questions for talks | 230 | PostgreSQL, 104 MB * |
-| Umami | Simple, private website statistics | 244 | PostgreSQL, 104 MB * |
-| FitTrackee | Track your workouts | 245 | none |
-| ShopNex | Online shop | 247 | PostgreSQL, 104 MB * |
-| OpenCloud | Files and sharing | 248 | none |
-| Actual Budget | Personal finance | 249 | none |
-| Grafana | Dashboards | 256 | none |
-| Sessy | Track e-mails sent with Amazon SES | 264 | none |
-| Directus | Content for your website | 267 | none |
-| Blinko | Quick notes | 268 | PostgreSQL, 104 MB * |
-| Unleash | Feature flags | 269 | PostgreSQL, 49 MB |
-| PhotoPrism | Photo library | 271 | MariaDB, 162 MB * |
-| Nextcloud | Files, calendar and contacts | 281 | PostgreSQL, 50 MB |
-| OpenObserve | Logs, metrics and traces | 287 | none |
-| AFFiNE | Docs, wikis and whiteboards | 288 | Redis, 35 MB * |
-| Campfire | Group chat | 294 | none |
-| Mealie | Recipe manager | 298 | none |
-| Label Studio | Label data for AI | 299 | PostgreSQL, 104 MB * |
-| ChiefOnboarding | Onboard new staff | 300 | PostgreSQL, 104 MB * |
-| Folio | Team wiki | 302 | PostgreSQL and Redis, 70 MB |
-| PiGallery2 | A fast photo gallery | 323 | none |
-| Docmost | Team wiki and documents | 326 | PostgreSQL and Redis, 81 MB |
-| Dossier | Job search tracker | 327 | PostgreSQL, 104 MB * |
-| Etherpad | Collaborative documents | 351 | none |
-| Zipline | Share files and screenshots | 360 | PostgreSQL, 104 MB * |
-| Openinary | Images and videos for your website | 361 | none |
-| Kener | Status page | 367 | PostgreSQL and Redis, 74 MB |
-| ArchiveBox | Web page archive | 371 | none |
-| BookOrbit | Your e-book and audiobook library | 374 | none |
-| Kaneo | Projects and tasks | 399 | PostgreSQL, 50 MB |
-| Checkmate | Uptime monitoring and status pages | 401 | MongoDB, 130 MB |
-| Mattermost | Team chat | 416 | PostgreSQL, 62 MB |
-| LibreTranslate | Translation API | 430 | none |
-| Huginn | Agents that watch the web for you | 518 | PostgreSQL, 33 MB |
-| AnythingLLM | Chat with your documents | 542 | none |
-| Open WebUI | Chat interface for LLMs | 594 | none |
-| Plausible | Website visitor stats | 609 | PostgreSQL, 104 MB * |
-| ConvertX | File converter | 620 | none |
-| WordPress | Websites and blogs | 632 | MySQL, already counted |
-| Homarr | Start page | 667 | none |
-| MindsDB | Ask your data questions with AI | 684 | none |
-| Paperless-ngx | Paperwork, scanned and searchable | 696 | PostgreSQL and Redis, 139 MB * |
-| NocoDB | Airtable alternative | 729 | none |
-| Tandoor Recipes | Recipes and meal plans | 838 | PostgreSQL, 104 MB * |
-| Keycloak | One sign-in for your apps | 882 | PostgreSQL, 59 MB |
-| Dawarich | Your location history on a map | 889 | Redis, 22 MB |
-| Chatwoot | Customer chat and support inbox | 913 | Redis, 6 MB |
-| n8n | Workflow automation | 958 | none |
-| Grimmory | Your e-book library | 988 | MariaDB, 162 MB * |
-| Stirling PDF | PDF tools | 1,110 | none |
-| Bonfire | Your own social network | 1,254 | none |
-| Langflow | Build AI assistants and agents | 1,348 | PostgreSQL, 104 MB * |
-| Agent Zero | AI assistant that does tasks for you | 1,822 | none |
-| Activepieces | Automations | 2,143 | PostgreSQL and Redis, 139 MB * |
-| Metabase | Business intelligence | 2,192 | none |
-| Tolgee | Translations for your app or website | 2,194 | PostgreSQL, 75 MB |
-| Baserow | No-code database | 2,393 | none |
-| Immich | Photos and videos | 2,694 | Redis, 35 MB * |
+{'version': '2.50.19', 'published': '2026-12-23', 'runs': '3', 'page_opens_s': '5.3', 'first_start_mb': '930', 'at_rest_mb': '404', 'restarts': '0'}
