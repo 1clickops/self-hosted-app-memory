@@ -1,0 +1,24 @@
+# n8n's memory over the years: each version with no limit on a clean machine, three times. Started by hand.
+name: n8n versions
+on: { workflow_dispatch: {} }
+permissions:
+  contents: read
+jobs:
+  start:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [0.100.0, 0.150.0, 0.200.0, 1.0.0, 1.20.0, 1.40.0, 1.60.0, 1.80.0, 1.100.0, 1.120.0, 2.0.0, 2.10.0, 2.20.0, 2.30.0, 2.40.0, 2.50.19]
+        round: [1, 2, 3]
+    name: ${{ matrix.version }}, round ${{ matrix.round }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          IMAGE="n8nio/n8n:$VERSION" ./n8n-small-server.sh none none | sed "s/^SMALL/VERSION,$VERSION/" | tee result.txt
+          grep VERSION result.txt >> "$GITHUB_STEP_SUMMARY"
