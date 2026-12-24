@@ -22,4 +22,5 @@ restarts=$(docker inspect -f '{{.RestartCount}}' app); last=$(curl -s -o /dev/nu
 awk 'NR % 4 == 1 { print "READ", $1, $2 }' "$log" >&2
 echo "--- its processes, resident MB" >&2; docker top app -eo pid,rss,args 2>/dev/null | awk 'NR > 1 { r = $2; $1 = $2 = ""; printf "PROC %.0f %s\n", r / 1024, substr($0, 3, 110) }' >&2 || true
 echo "--- the last lines it wrote" >&2; docker logs --tail 12 app >&2 2>&1 || true
+echo "WHY Node ran out of its own heap $(docker logs app 2>&1 | grep -c 'heap out of memory' || true) times, the kernel killed something for going over the limit $(sudo -n dmesg 2>/dev/null | grep -c 'Memory cgroup out of memory' || true) times" >&2
 echo "SMALL,$limit,$heap,$page,$peak,$rest,$restarts,$last"
